@@ -404,10 +404,12 @@
     // Trigger Browser Notification
     triggerNotification(task);
 
-    // Trigger Native Android Alarm & Notification
-    if (window.Android && typeof window.Android.triggerAlarm === 'function') {
+    // Trigger Native Android Alarm & Notification (only when app is not visible in foreground)
+    if (window.Android) {
       try {
-        window.Android.triggerAlarm(task.id, task.title, task.desc || '');
+        if (document.visibilityState !== 'visible' && typeof window.Android.triggerAlarm === 'function') {
+          window.Android.triggerAlarm(task.id, task.title, task.desc || '');
+        }
         if (typeof window.Android.vibrate === 'function') {
           window.Android.vibrate(800);
         }

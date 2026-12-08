@@ -51,8 +51,10 @@ public class AlarmReceiver extends BroadcastReceiver {
             wakeLock.acquire(30 * 1000); // Keep display on for 30 seconds
         }
 
-        // Show High-Priority Full Screen Notification
-        NotificationHelper.showAlarmNotification(context, taskId, taskTitle, taskNotes);
+        // Show High-Priority Full Screen Notification only if app is not already open
+        if (MainActivity.getInstance() == null) {
+            NotificationHelper.showAlarmNotification(context, taskId, taskTitle, taskNotes);
+        }
 
         // Directly launch MainActivity over lock screen
         Intent launchIntent = new Intent(context, MainActivity.class);
