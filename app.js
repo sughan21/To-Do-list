@@ -1370,6 +1370,41 @@
       });
     }
 
+    // Check for App Updates from GitHub Releases
+    const checkUpdateBtn = document.getElementById('checkUpdateBtn');
+    const updateStatusText = document.getElementById('updateStatusText');
+    const CURRENT_APP_VERSION = '1.0.1';
+    if (checkUpdateBtn && updateStatusText) {
+      checkUpdateBtn.addEventListener('click', async () => {
+        checkUpdateBtn.disabled = true;
+        checkUpdateBtn.textContent = 'Checking...';
+        updateStatusText.style.display = 'block';
+        updateStatusText.textContent = 'Checking GitHub for updates...';
+        try {
+          const res = await fetch('https://api.github.com/repos/sughan21/To-Do-list/releases/latest', { cache: 'no-store' });
+          if (res.status === 404) {
+            updateStatusText.textContent = `✅ You're on the latest version (v${CURRENT_APP_VERSION}).`;
+          } else if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          } else {
+            const data = await res.json();
+            const latest = (data.tag_name || '').replace(/^v/i, '');
+            if (latest && latest !== CURRENT_APP_VERSION) {
+              const url = data.html_url || 'https://github.com/sughan21/To-Do-list/releases';
+              updateStatusText.innerHTML = `🚀 Update available: <strong>v${latest}</strong> — <a href="${url}" target="_blank" rel="noopener" style="color: #60a5fa; text-decoration: underline;">Download</a>`;
+            } else {
+              updateStatusText.textContent = `✅ You're on the latest version (v${CURRENT_APP_VERSION}).`;
+            }
+          }
+        } catch (err) {
+          updateStatusText.textContent = '⚠️ Could not check for updates. Check your internet connection.';
+        } finally {
+          checkUpdateBtn.disabled = false;
+          checkUpdateBtn.textContent = 'Check';
+        }
+      });
+    }
+
     // Start Fresh / Clear Board
     if (clearAllTasksBtn) {
       clearAllTasksBtn.addEventListener('click', () => {
