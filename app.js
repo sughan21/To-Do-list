@@ -1375,7 +1375,7 @@
     // Check for App Updates from GitHub Releases
     const checkUpdateBtn = document.getElementById('checkUpdateBtn');
     const updateStatusText = document.getElementById('updateStatusText');
-    const CURRENT_APP_VERSION = '1.0.1';
+    const CURRENT_APP_VERSION = '1.0.2';
     if (checkUpdateBtn && updateStatusText) {
       checkUpdateBtn.addEventListener('click', async () => {
         checkUpdateBtn.disabled = true;

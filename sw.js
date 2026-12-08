@@ -1,5 +1,5 @@
 // Task Remember Service Worker with Persistent Background Alarm & Notification Engine
-const CACHE_NAME = 'taskpulse-v4';
+const CACHE_NAME = 'taskpulse-v5';
 const ASSETS = [
   './',
   './index.html',
