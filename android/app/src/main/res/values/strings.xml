@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Task Remember</string>
+    <string name="alarm_channel_name">Task Remember Alarms</string>
+    <string name="alarm_channel_desc">Active alerts, timers, and scheduled reminder ringtones</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="snooze">Snooze 5m</string>
+</resources>

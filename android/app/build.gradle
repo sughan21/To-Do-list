@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.taskpulse.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.taskpulse.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName "1.0.1"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            debuggable true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+// Automatically sync web files from project root into Android assets before build
+tasks.register('copyWebAssets', Copy) {
+    from("${rootProject.projectDir.parentFile}") {
+        include 'index.html', 'style.css', 'app.js', 'audio.js', 'alarm-worker.js', 'sw.js', 'manifest.json', 'favicon.png', 'icon-192.png', 'icon-512.png'
+    }
+    into("${projectDir}/src/main/assets/www")
+}
+
+tasks.named('preBuild') {
+    dependsOn 'copyWebAssets'
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.webkit:webkit:1.12.0'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.activity:activity:1.8.0'
+}
